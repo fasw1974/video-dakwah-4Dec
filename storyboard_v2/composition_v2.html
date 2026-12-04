@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080, height=1920"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Noto Sans JP",sans-serif}
+#a-roll{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1}
+.scene{isolation:isolate;position:absolute;inset:0;z-index:3;pointer-events:none}
+.bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 30%,#232a38,#15171c 70%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:60px 60px}
+.fg{position:absolute;inset:0}
+.chipn{position:absolute;left:60px;top:250px;background:#F5C518;color:#15171c;font-weight:800;font-size:40px;padding:8px 26px;border-radius:999px}
+.ttl{position:absolute;left:60px;right:60px;top:340px;color:#FFFFFF;font-weight:800;font-size:68px;line-height:1.1;letter-spacing:-.02em}
+.slam{position:absolute;left:60px;right:60px;color:#FFFFFF;font-weight:800;font-size:96px;line-height:1.15;text-shadow:0 4px 24px rgba(0,0,0,.55);background:rgba(21,23,28,.55);padding:28px 32px;border-left:12px solid #F5C518;border-radius:12px}
+.slam.sm{font-size:58px} .k{color:#F5C518}
+.l1,.l2{display:inline-block}
+.uline{position:absolute;left:72px;width:400px;height:10px;background:#F5C518;border-radius:5px}
+.qm{position:absolute;right:90px;top:650px;font-size:150px;font-weight:800;color:#F5C518;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.qcard{position:absolute;left:60px;right:60px;background:#232730;border-radius:28px;padding:36px;color:#FFFFFF;font-size:44px;font-weight:700;line-height:1.35;border:3px solid #333a47}
+.qcard.dim{opacity:.85} .qcard.hi{font-size:64px;border-color:#F5C518;text-align:center}
+.strike{position:absolute;left:30px;right:30px;top:50%;height:6px;background:#F5C518}
+.qmark{position:absolute;right:80px;top:660px;font-size:120px;font-weight:800;color:#F5C518}
+.arrowd{position:absolute;left:0;right:0;top:700px;text-align:center;font-size:56px;color:#F5C518}
+.tl{position:absolute;left:60px;right:60px;top:560px;display:flex;align-items:center}
+.node{width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#FFFFFF;background:#232730;border:6px solid #3d4556;z-index:2}
+.node.now{border-color:#F5C518;box-shadow:0 0 50px rgba(245,197,24,.4)} .node.end{color:#15171c;background:#F5C518;border-color:#F5C518}
+.line{flex:1;height:8px;background:#F5C518;margin:0 -10px}
+.dot{position:absolute;left:260px;top:50%;margin-top:-22px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 30px #F5C518;z-index:3}
+.tag{position:absolute;left:60px;right:60px;text-align:center;font-size:44px;font-weight:700;color:#F5C518}
+.ar{position:absolute;left:60px;right:60px;top:500px;text-align:center;direction:rtl;font-family:Amiri,serif;font-weight:700;font-size:76px;line-height:1.6;color:#FFFFFF}
+.aw{display:inline-block}
+.aline{position:absolute;left:100px;right:100px;top:660px;height:6px;background:#F5C518;border-radius:3px}
+.ref{position:absolute;left:60px;right:60px;top:730px;text-align:center;font-size:36px;font-weight:700;color:#F5C518}
+.jp{position:absolute;left:60px;right:60px;top:830px;text-align:center;font-size:50px;font-weight:700;line-height:1.4;color:#FFFFFF}
+.circ{position:absolute;border-radius:50%;display:flex;justify-content:center;font-weight:800}
+.circ.big{left:190px;top:420px;width:700px;height:560px;border:6px solid #F5C518;background:rgba(245,197,24,.12);color:#FFFFFF;font-size:76px;padding-top:70px}
+.circ.small{left:440px;top:640px;width:200px;height:200px;background:#F5C518;color:#15171c;font-size:50px;align-items:center;z-index:2}
+.ripple{position:absolute;left:440px;top:640px;width:200px;height:200px;border-radius:50%;border:5px solid #F5C518}
+.sat{position:absolute;background:#232730;border:3px solid #F5C518;color:#FFFFFF;font-weight:800;font-size:44px;padding:14px 28px;border-radius:999px;z-index:3}
+.pair{position:absolute;left:40px;right:40px;top:560px;display:flex;align-items:center;justify-content:space-between}
+.chip{width:410px;padding:44px 12px;text-align:center;border-radius:28px;font-weight:800;font-size:50px;line-height:1.2}
+.chip.off{background:#232730;color:#8b93a1;border:3px solid #3d4556} .chip.on{background:#F5C518;color:#15171c}
+.arrow2{color:#F5C518;font-size:64px;font-weight:800}
+.moon{position:absolute;left:480px;top:400px;width:100px;height:100px;border-radius:50%;box-shadow:inset -26px 6px 0 0 #F5C518}
+.star{position:absolute;left:380px;top:430px;font-size:46px;color:#F5C518}
+.plate{position:absolute;left:470px;top:400px;width:120px;height:120px;border-radius:50%;border:10px solid #F5C518;background:#232730}
+.check{position:absolute;right:70px;top:870px;width:110px;height:110px;border-radius:50%;background:#F5C518;color:#15171c;font-size:70px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.same{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:48px;font-weight:800;color:#F5C518}
+.two{position:absolute;left:40px;right:40px;top:520px;display:flex;gap:24px}
+.tc{flex:1;height:400px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:50px;font-size:62px;font-weight:800}
+.tc.off{background:#232730;color:#8b93a1;border:3px solid #3d4556} .tc.on{background:#F5C518;color:#15171c}
+.bar{width:360px;height:28px;border-radius:14px;background:rgba(0,0,0,.25);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:50%;border-radius:14px}
+.val{position:absolute;left:0;right:0;top:925px;text-align:center;font-size:36px;font-weight:700;color:#8b93a1}
+.sub{position:absolute;left:60px;right:60px;top:1010px;height:100px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:44px;font-weight:800;line-height:1.25;color:#FFFFFF;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="190.3" data-width="1080" data-height="1920">
+<video id="a-roll" class="clip" src="src_copy.mp4" playsinline data-start="0" data-duration="190.3" data-track-index="0" data-has-audio="true"></video>
+<div id="s1" class="clip scene" data-start="0" data-duration="8" data-track-index="2"><div class="fg"><div class="chipn" id="s1n">01</div><div class="slam" id="s1a" style="top:350px"><span class="l1">私たちは何のために</span><br><span class="l2">生きるのか？</span></div><div class="uline" id="s1u" style="top:640px"></div><div class="qm" id="s1q">？</div></div></div>
+<div id="s2bg" class="clip bg" data-start="8" data-duration="22" data-track-index="1"><div class="grid"></div></div>
+<div id="s2" class="clip scene" data-start="8" data-duration="22" data-track-index="2"><div class="fg"><div class="chipn" id="s2n">02</div><div class="ttl" id="s2t">反論と答え</div><div class="qcard dim" id="s2a" style="top:470px">「どうせいつか死ぬのだから、生きているうちに、やりたいことをやろう。」<div class="strike" id="s2s"></div></div>
+<div class="qmark" id="s2q">?</div>
+<div class="arrowd" id="s2d">▼</div>
+<div class="qcard hi" id="s2b" style="top:790px"><span class="k">死は終わりではない</span></div>
+<div class="sub" id="s2c">しかし、イスラムでは、死は人生の終わりではありません。</div></div></div>
+<div id="s3bg" class="clip bg" data-start="30" data-duration="20" data-track-index="1"><div class="grid"></div></div>
+<div id="s3" class="clip scene" data-start="30" data-duration="20" data-track-index="2"><div class="fg"><div class="chipn" id="s3n">03</div><div class="ttl" id="s3t">死は終わりではない</div><div class="tl"><div class="node now" id="s3now">今</div><div class="line" id="s3l"></div><div class="dot" id="s3d"></div><div class="node end" id="s3e">来世</div></div>
+<div class="tag" id="s3t" style="top:830px">来世のために、今何をすべきか</div>
+<div class="sub" id="s3c">死んだ後には、来世があります。</div></div></div>
+<div id="s4bg" class="clip bg" data-start="50" data-duration="25" data-track-index="1"><div class="grid"></div></div>
+<div id="s4" class="clip scene" data-start="50" data-duration="25" data-track-index="2"><div class="fg"><div class="chipn" id="s4n">04</div><div class="ttl" id="s4t">クルアーン</div><div class="ar" id="s4a"><span class="aw">وَمَا</span> <span class="aw">خَلَقْتُ</span> <span class="aw">الْجِنَّ</span> <span class="aw">وَالْإِنسَ</span> <span class="aw">إِلَّا</span> <span class="aw">لِيَعْبُدُونِ</span> </div><div class="aline" id="s4u"></div>
+<div class="ref" id="s4r">Surah Az-Zariyat 51:56</div>
+<div class="jp" id="s4j">われは、ジンと人間を、われを崇拝させるために創造した。</div></div></div>
+<div id="s5bg" class="clip bg" data-start="75" data-duration="25" data-track-index="1"><div class="grid"></div></div>
+<div id="s5" class="clip scene" data-start="75" data-duration="25" data-track-index="2"><div class="fg"><div class="chipn" id="s5n">05</div><div class="ttl" id="s5t">イバーダ</div><div class="circ big" id="s5b"><span>日常生活</span></div><div class="ripple" id="s5r"></div><div class="circ small" id="s5s"><span>礼拝</span></div>
+<div class="sat" id="s5x" style="left:130px;top:760px">寝る</div><div class="sat" id="s5y" style="left:800px;top:760px">食べる</div>
+<div class="sub" id="s5c">日常生活も、正しい意図によって、イバーダに変えることができます。</div></div></div>
+<div id="s6bg" class="clip bg" data-start="100" data-duration="22" data-track-index="1"><div class="grid"></div></div>
+<div id="s6" class="clip scene" data-start="100" data-duration="22" data-track-index="2"><div class="fg"><div class="chipn" id="s6n">06</div><div class="ttl" id="s6t">寝る</div><div class="moon" id="s6m"></div><div class="star" id="s6t1">✦</div><div class="star" id="s6t2" style="left:640px;top:410px">✦</div>
+<div class="pair"><div class="chip off" id="s6a">普通の睡眠</div><div class="arrow2" id="s6w">→</div><div class="chip on" id="s6b">意図のある睡眠</div></div>
+<div class="check" id="s6k">✓</div>
+<div class="sub" id="s6c">「明日の朝早く起きて、タハッジュドの礼拝をするために、今から寝よう。」</div></div></div>
+<div id="s7bg" class="clip bg" data-start="122" data-duration="23" data-track-index="1"><div class="grid"></div></div>
+<div id="s7" class="clip scene" data-start="122" data-duration="23" data-track-index="2"><div class="fg"><div class="chipn" id="s7n">07</div><div class="ttl" id="s7t">食べる</div><div class="plate" id="s7p"></div>
+<div class="pair"><div class="chip off" id="s7a">普通の食事</div><div class="arrow2" id="s7w">→</div><div class="chip on" id="s7b">意図のある食事</div></div>
+<div class="sat" id="s7x" style="left:150px;top:760px">礼拝</div><div class="sat" id="s7y" style="left:780px;top:760px">健康</div><div class="check" id="s7k">✓</div>
+<div class="sub" id="s7c">礼拝をするために、体を健康に保つために食べる。</div></div></div>
+<div id="s8bg" class="clip bg" data-start="145" data-duration="23" data-track-index="1"><div class="grid"></div></div>
+<div id="s8" class="clip scene" data-start="145" data-duration="23" data-track-index="2"><div class="fg"><div class="chipn" id="s8n">08</div><div class="ttl" id="s8t">同じ行動、違う意図</div><div class="same" id="s8h">同じ行動</div>
+<div class="two"><div class="tc off" id="s8a"><div>意図なし</div><div class="bar"><i id="s8x"></i></div></div><div class="tc on" id="s8b"><div>意図あり</div><div class="bar"><i id="s8y"></i></div></div></div>
+<div class="val" id="s8v">価値</div>
+<div class="sub" id="s8c">行動は同じでも、目的が変われば、その価値も変わります。</div></div></div>
+<div id="s9" class="clip scene" data-start="168" data-duration="22.3" data-track-index="2"><div class="fg"><div class="chipn" id="s9n">09</div><div class="slam sm" id="s9a" style="top:350px"><span class="l1">私たちは今、自分の欲望のために生きているのでしょうか。</span><br><span class="k l2">それとも、永遠の来世のために？</span></div><div class="uline" id="s9u" style="top:690px"></div></div></div>
+</div>
+<script>
+const CARD={left:60,top:1130,width:960,height:630,borderRadius:32,objectPosition:"50% 50%"}, FULL={left:0,top:0,width:1080,height:1920,borderRadius:0,objectPosition:"50% 50%"};
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.set("#a-roll",FULL,0);
+tl.from("#s1n",{scale:0,duration:.3,ease:"back.out(2)"},0+.05);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},8);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},30-.12);
+tl.from("#s2n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},8+.05);
+tl.from("#s2t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},8+.15);
+tl.fromTo("#s2bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:22,ease:"none"},8);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},30);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},50-.12);
+tl.from("#s3n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},30+.05);
+tl.from("#s3t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},30+.15);
+tl.fromTo("#s3bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:20,ease:"none"},30);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},50);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},75-.12);
+tl.from("#s4n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},50+.05);
+tl.from("#s4t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},50+.15);
+tl.fromTo("#s4bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:25,ease:"none"},50);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},75);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},100-.12);
+tl.from("#s5n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},75+.05);
+tl.from("#s5t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},75+.15);
+tl.fromTo("#s5bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:25,ease:"none"},75);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},100);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},122-.12);
+tl.from("#s6n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},100+.05);
+tl.from("#s6t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},100+.15);
+tl.fromTo("#s6bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:22,ease:"none"},100);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},122);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},145-.12);
+tl.from("#s7n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},122+.05);
+tl.from("#s7t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},122+.15);
+tl.fromTo("#s7bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:23,ease:"none"},122);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},145);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},168-.12);
+tl.from("#s8n",{scale:0,rotation:-20,duration:.35,ease:"back.out(2)"},145+.05);
+tl.from("#s8t",{x:-60,opacity:0,duration:.4,ease:"power3.out"},145+.15);
+tl.fromTo("#s8bg .grid",{backgroundPosition:"0px 0px"},{backgroundPosition:"-120px 120px",duration:23,ease:"none"},145);
+tl.from("#s9n",{scale:0,duration:.3,ease:"back.out(2)"},168+.05);
+tl.from("#s1a .l1",{x:-80,opacity:0,duration:.4,ease:"power3.out"},.1);tl.from("#s1a .l2",{x:-80,opacity:0,duration:.4,ease:"power3.out"},.45);
+tl.from("#s1u",{scaleX:0,transformOrigin:"left",duration:.5,ease:"power2.out"},.9);tl.from("#s1q",{scale:0,rotation:-30,opacity:0,duration:.5,ease:"back.out(2.5)"},1.2);tl.to("#s1q",{y:-14,duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"},1.8);
+tl.fromTo("#a-roll",{scale:1},{scale:1.05,duration:8,ease:"none"},0);
+tl.from("#s2a",{x:-120,opacity:0,duration:.4,ease:"power3.out"},8.4);tl.from("#s2q",{scale:0,duration:.4,ease:"back.out(2.5)"},9.4);tl.to("#s2q",{rotation:12,duration:.3,yoyo:true,repeat:5,ease:"sine.inOut"},10);
+tl.from("#s2s",{scaleX:0,transformOrigin:"left",duration:.45,ease:"power2.out"},14.5);tl.to("#s2a",{opacity:.35,scale:.96,duration:.4},15);tl.to("#s2q",{opacity:0,scale:0,duration:.25},14.5);
+tl.from("#s2d",{y:-30,opacity:0,duration:.35,ease:"back.out(2)"},15.6);tl.from("#s2b",{scale:.7,opacity:0,duration:.4,ease:"back.out(2)"},16.1);tl.fromTo("#s2b",{boxShadow:"0 0 0 rgba(245,197,24,0)"},{boxShadow:"0 0 40px rgba(245,197,24,.7)",duration:.6,yoyo:true,repeat:5},16.6);tl.from("#s2c",{y:20,opacity:0,duration:.35},16.5);
+tl.from("#s3now",{scale:0,duration:.4,ease:"back.out(2)"},30.3);tl.to("#s3now",{scale:1.08,duration:.5,yoyo:true,repeat:5,ease:"sine.inOut"},31);
+tl.from("#s3l",{scaleX:0,transformOrigin:"left",duration:1.2,ease:"power2.inOut"},32);tl.from("#s3d",{opacity:0,duration:.1},32);tl.to("#s3d",{x:480,duration:1.2,ease:"power2.inOut"},32);tl.to("#s3d",{opacity:0,duration:.2},33.2);
+tl.from("#s3e",{scale:0,duration:.5,ease:"back.out(2.5)"},33.2);tl.fromTo("#s3e",{boxShadow:"0 0 0 rgba(245,197,24,0)"},{boxShadow:"0 0 60px rgba(245,197,24,.8)",duration:.7,yoyo:true,repeat:5},33.7);tl.from("#s3t",{y:30,opacity:0,duration:.4},34.5);tl.from("#s3c",{y:20,opacity:0,duration:.35},31);
+tl.from("#s4a .aw",{y:40,opacity:0,duration:.35,stagger:.45,ease:"power3.out"},51);tl.from("#s4u",{scaleX:0,transformOrigin:"right",duration:.7,ease:"power2.out"},55.2);
+tl.from("#s4r",{y:20,opacity:0,duration:.4},56.2);tl.from("#s4j",{y:30,opacity:0,duration:.5},57.5);
+tl.from("#s5s",{scale:0,duration:.4,ease:"back.out(2.5)"},75.4);tl.fromTo("#s5r",{scale:.4,opacity:.8},{scale:3.4,opacity:0,duration:1.3,ease:"power2.out",repeat:2},76);
+tl.from("#s5b",{scale:.2,opacity:0,duration:.9,ease:"power3.out"},77);tl.from("#s5b span",{opacity:0,y:20,duration:.4},77.9);tl.from("#s5x",{scale:0,duration:.4,ease:"back.out(2.5)"},79);tl.from("#s5y",{scale:0,duration:.4,ease:"back.out(2.5)"},79.5);tl.from("#s5c",{y:20,opacity:0,duration:.35},77.2);
+tl.from("#s6m",{y:80,opacity:0,rotation:-40,duration:.7,ease:"power3.out"},100.3);tl.from("#s6t1",{scale:0,duration:.3,ease:"back.out(3)"},101);tl.from("#s6t2",{scale:0,duration:.3,ease:"back.out(3)"},101.4);tl.to(".star",{rotation:180,duration:.9,yoyo:true,repeat:6,ease:"sine.inOut"},101);
+tl.from("#s6a",{x:-80,opacity:0,duration:.4,ease:"power3.out"},101.6);tl.from("#s6w",{scale:0,duration:.3},102.2);tl.to("#s6w",{x:14,duration:.35,yoyo:true,repeat:4},102.6);tl.from("#s6b",{x:80,opacity:0,duration:.4,ease:"power3.out"},102.4);tl.from("#s6k",{scale:0,rotation:-40,duration:.4,ease:"back.out(3)"},104);tl.from("#s6c",{y:20,opacity:0,duration:.35},102);
+tl.from("#s7p",{scale:0,rotation:-60,duration:.6,ease:"back.out(1.8)"},122.3);tl.from("#s7a",{x:-80,opacity:0,duration:.4,ease:"power3.out"},123.5);tl.from("#s7w",{scale:0,duration:.3},124);tl.from("#s7b",{x:80,opacity:0,duration:.4,ease:"power3.out"},124.2);
+tl.from("#s7x",{scale:0,duration:.4,ease:"back.out(2.5)"},125.4);tl.from("#s7y",{scale:0,duration:.4,ease:"back.out(2.5)"},125.9);tl.from("#s7k",{scale:0,rotation:-40,duration:.4,ease:"back.out(3)"},126.8);tl.from("#s7c",{y:20,opacity:0,duration:.35},124);
+tl.from("#s8h",{scale:.6,opacity:0,duration:.4,ease:"back.out(2)"},145.3);tl.from("#s8a",{x:-100,opacity:0,duration:.45,ease:"power3.out"},146);tl.from("#s8b",{x:100,opacity:0,duration:.45,ease:"power3.out"},146.3);
+tl.from("#s8v",{opacity:0,duration:.3},147.5);tl.fromTo("#s8x",{width:"0%"},{width:"22%",duration:.8,ease:"power2.out"},148);tl.fromTo("#s8y",{width:"0%"},{width:"92%",duration:1.2,ease:"power2.out"},148.4);tl.from("#s8c",{y:20,opacity:0,duration:.35},147);
+tl.from("#s9a .l1",{x:-80,opacity:0,duration:.4,ease:"power3.out"},168.1);tl.from("#s9a .l2",{x:-80,opacity:0,duration:.45,ease:"power3.out"},168.9);tl.from("#s9u",{scaleX:0,transformOrigin:"left",duration:.6,ease:"power2.out"},169.6);tl.fromTo("#a-roll",{scale:1},{scale:1.05,duration:22.3,ease:"none"},168);
+
+window.__timelines["main"]=tl;
+</script></body></html>
