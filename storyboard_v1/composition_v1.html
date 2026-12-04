@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait"><head><meta charset="UTF-8"/>
+<meta name="viewport" content="width=1080, height=1920"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Noto Sans JP",sans-serif}
+#a-roll{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:1}
+.scene{isolation:isolate;position:absolute;inset:0;z-index:3;pointer-events:none}
+.bg{position:absolute;inset:0;z-index:0;background:radial-gradient(circle at 50% 30%,#232a38,#15171c 70%);opacity:1}
+.fg{position:absolute;inset:0}
+.chipn{position:absolute;left:60px;top:250px;background:#F5C518;color:#15171c;font-weight:800;font-size:40px;padding:8px 26px;border-radius:999px}
+.chipn.face{top:250px}
+.ttl{position:absolute;left:60px;right:60px;top:340px;color:#FFFFFF;font-weight:800;font-size:68px;line-height:1.1;letter-spacing:-.02em}
+.slam{position:absolute;left:60px;right:60px;text-align:left;color:#FFFFFF;font-weight:800;font-size:96px;line-height:1.15;text-shadow:0 4px 24px rgba(0,0,0,.55);background:rgba(21,23,28,.55);padding:28px 32px;border-left:12px solid #F5C518;border-radius:12px}
+.slam.sm{font-size:58px}
+.k{color:#F5C518}
+.qcard{position:absolute;left:60px;right:60px;background:#232730;border-radius:28px;padding:36px;color:#FFFFFF;font-size:44px;font-weight:700;line-height:1.35;border:3px solid #333a47}
+.qcard.dim{opacity:.65}
+.qcard.hi{font-size:64px;border-color:#F5C518;text-align:center}
+.tl{position:absolute;left:60px;right:60px;top:560px;display:flex;align-items:center;gap:0}
+.node{width:230px;height:230px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:800;color:#FFFFFF;background:#232730;border:6px solid #3d4556}
+.node.now{border-color:#F5C518;box-shadow:0 0 50px rgba(245,197,24,.4)}
+.node.end{color:#15171c;background:#F5C518;border-color:#F5C518}
+.line{flex:1;height:8px;background:#3d4556}
+.arrow{color:#F5C518;font-size:60px;margin:0 -10px 0 -34px;z-index:2}
+.ar{position:absolute;left:60px;right:60px;top:500px;text-align:center;direction:rtl;font-family:Amiri,serif;font-weight:700;font-size:76px;line-height:1.6;color:#FFFFFF}
+.ref{position:absolute;left:60px;right:60px;top:730px;text-align:center;font-size:36px;font-weight:700;color:#F5C518;letter-spacing:.02em}
+.jp{position:absolute;left:60px;right:60px;top:830px;text-align:center;font-size:50px;font-weight:700;line-height:1.4;color:#FFFFFF}
+.circ{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800}
+.circ.big{left:190px;top:420px;width:700px;height:560px;border-radius:50%;border:6px solid #F5C518;background:rgba(245,197,24,.12);color:#FFFFFF;font-size:76px;align-items:flex-start;padding-top:70px}
+.circ.small{left:440px;top:640px;width:200px;height:200px;background:#F5C518;color:#15171c;font-size:50px}
+.pair{position:absolute;left:40px;right:40px;top:520px;display:flex;align-items:center;justify-content:space-between}
+.chip{width:410px;padding:44px 12px;text-align:center;border-radius:28px;font-weight:800;font-size:50px;line-height:1.2}
+.chip.off{background:#232730;color:#8b93a1;border:3px solid #3d4556}
+.chip.on{background:#F5C518;color:#15171c}
+.arrow2{color:#F5C518;font-size:64px;font-weight:800}
+.moon{position:absolute;left:480px;top:340px;width:100px;height:100px;border-radius:50%;box-shadow:inset -26px 6px 0 0 #F5C518}
+.two{position:absolute;left:40px;right:40px;top:460px;display:flex;gap:24px}
+.tc{flex:1;height:500px;border-radius:30px;display:flex;align-items:center;justify-content:center;font-size:62px;font-weight:800}
+.tc.off{background:#232730;color:#8b93a1;border:3px solid #3d4556}
+.tc.on{background:#F5C518;color:#15171c}
+.sub{position:absolute;left:60px;right:60px;top:1010px;height:100px;display:flex;align-items:flex-end;justify-content:center;text-align:center;font-size:44px;font-weight:800;line-height:1.25;color:#FFFFFF;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="190.3" data-width="1080" data-height="1920">
+<video id="a-roll" class="clip" src="src_copy.mp4" playsinline data-start="0" data-duration="190.3" data-track-index="0" data-has-audio="true"></video>
+<div id="s1" class="clip scene" data-start="0" data-duration="8" data-track-index="2"><div class="fg"><div class="chipn face" id="s1n">01</div><div class="slam" style="top:350px">私たちは何のために<br>生きるのか？</div></div></div>
+<div id="s2bg" class="clip bg" data-start="8" data-duration="22" data-track-index="1"></div>
+<div id="s2" class="clip scene" data-start="8" data-duration="22" data-track-index="2"><div class="fg"><div class="chipn" id="s2n">02</div><div class="ttl" id="s2t">反論と答え</div><div class="qcard dim" style="top:470px">「どうせいつか死ぬのだから、生きているうちに、やりたいことをやろう。」</div>
+<div class="qcard hi" style="top:790px"><span class="k">死は終わりではない</span></div>
+<div class="sub">しかし、イスラムでは、死は人生の終わりではありません。</div></div></div>
+<div id="s3bg" class="clip bg" data-start="30" data-duration="20" data-track-index="1"></div>
+<div id="s3" class="clip scene" data-start="30" data-duration="20" data-track-index="2"><div class="fg"><div class="chipn" id="s3n">03</div><div class="ttl" id="s3t">死は終わりではない</div><div class="tl"><div class="node now">今</div><div class="line"></div><div class="arrow">▶</div><div class="node end">来世</div></div>
+<div class="sub">死んだ後には、来世があります。</div></div></div>
+<div id="s4bg" class="clip bg" data-start="50" data-duration="25" data-track-index="1"></div>
+<div id="s4" class="clip scene" data-start="50" data-duration="25" data-track-index="2"><div class="fg"><div class="chipn" id="s4n">04</div><div class="ttl" id="s4t">クルアーン</div><div class="ar">وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ</div>
+<div class="ref">Surah Az-Zariyat 51:56</div>
+<div class="jp">われは、ジンと人間を、われを崇拝させるために創造した。</div>
+<div class="sub" style="opacity:0">.</div></div></div>
+<div id="s5bg" class="clip bg" data-start="75" data-duration="25" data-track-index="1"></div>
+<div id="s5" class="clip scene" data-start="75" data-duration="25" data-track-index="2"><div class="fg"><div class="chipn" id="s5n">05</div><div class="ttl" id="s5t">イバーダ</div><div class="circ big"><span>日常生活</span></div><div class="circ small"><span>礼拝</span></div>
+<div class="sub">日常生活も、正しい意図によって、イバーダに変えることができます。</div></div></div>
+<div id="s6bg" class="clip bg" data-start="100" data-duration="22" data-track-index="1"></div>
+<div id="s6" class="clip scene" data-start="100" data-duration="22" data-track-index="2"><div class="fg"><div class="chipn" id="s6n">06</div><div class="ttl" id="s6t">寝る</div><div class="pair"><div class="chip off">普通の睡眠</div><div class="arrow2">→</div><div class="chip on">意図のある睡眠</div></div>
+<div class="moon"></div>
+<div class="sub">「明日の朝早く起きて、タハッジュドの礼拝をするために、今から寝よう。」</div></div></div>
+<div id="s7bg" class="clip bg" data-start="122" data-duration="23" data-track-index="1"></div>
+<div id="s7" class="clip scene" data-start="122" data-duration="23" data-track-index="2"><div class="fg"><div class="chipn" id="s7n">07</div><div class="ttl" id="s7t">食べる</div><div class="pair"><div class="chip off">普通の食事</div><div class="arrow2">→</div><div class="chip on">意図のある食事</div></div>
+<div class="sub">礼拝をするために、体を健康に保つために食べる。</div></div></div>
+<div id="s8bg" class="clip bg" data-start="145" data-duration="23" data-track-index="1"></div>
+<div id="s8" class="clip scene" data-start="145" data-duration="23" data-track-index="2"><div class="fg"><div class="chipn" id="s8n">08</div><div class="ttl" id="s8t">同じ行動、違う意図</div><div class="two"><div class="tc off">意図なし</div><div class="tc on">意図あり</div></div>
+<div class="sub">行動は同じでも、目的が変われば、その価値も変わります。</div></div></div>
+<div id="s9" class="clip scene" data-start="168" data-duration="22.3" data-track-index="2"><div class="fg"><div class="chipn face" id="s9n">09</div><div class="slam sm" style="top:350px">私たちは今、自分の欲望のために生きているのでしょうか。<br><span class="k">それとも、永遠の来世のために？</span></div></div></div>
+</div>
+<script>
+const CARD={left:60,top:1130,width:960,height:630,borderRadius:32,objectPosition:"50% 50%"}, FULL={left:0,top:0,width:1080,height:1920,borderRadius:0,objectPosition:"50% 50%"};
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true});
+tl.set("#a-roll",FULL,0);
+tl.from("#s1 .fg > *",{scale:.86,opacity:0,duration:.3,ease:"back.out(1.6)"},0+.05);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},8);
+tl.from("#s2 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},8+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},30-.12);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},30);
+tl.from("#s3 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},30+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},50-.12);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},50);
+tl.from("#s4 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},50+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},75-.12);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},75);
+tl.from("#s5 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},75+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},100-.12);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},100);
+tl.from("#s6 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},100+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},122-.12);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},122);
+tl.from("#s7 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},122+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},145-.12);
+tl.to("#a-roll",{...CARD,duration:.3,ease:"power2.out"},145);
+tl.from("#s8 .fg > *",{y:40,opacity:0,duration:.35,stagger:.12,ease:"back.out(1.4)"},145+.05);
+tl.to("#a-roll",{...FULL,duration:.12,ease:"power2.in"},168-.12);
+tl.from("#s9 .fg > *",{scale:.86,opacity:0,duration:.3,ease:"back.out(1.6)"},168+.05);
+
+window.__timelines["main"]=tl;
+</script></body></html>
