@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja" data-resolution="portrait"><head><meta charset="UTF-8"/><meta name="viewport" content="width=1080, height=1920"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script><style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:"Noto Sans JP",sans-serif}
+.bgimg{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:0}
+#subj{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover;z-index:2;transform-origin:50% 100%}
+.shade{position:absolute;left:0;right:0;bottom:0;height:560px;background:linear-gradient(transparent,rgba(0,0,0,.55));z-index:3}
+.hero{position:absolute;inset:0;transform-origin:50% 330px}
+.scene{isolation:isolate;position:absolute;inset:0;z-index:4;pointer-events:none} .fg{position:absolute;inset:0}
+.chipn{position:absolute;left:60px;top:230px;background:#F5C518;color:#15171c;font-weight:800;font-size:38px;padding:8px 24px;border-radius:999px}
+.ttl{position:absolute;left:60px;right:60px;top:300px;color:#fff;font-weight:800;font-size:60px;line-height:1.1;text-shadow:0 3px 18px rgba(0,0,0,.7)}
+.slam{position:absolute;left:60px;right:60px;color:#fff;font-weight:800;font-size:84px;line-height:1.15;background:rgba(21,23,28,.72);padding:24px 30px;border-left:12px solid #F5C518;border-radius:12px}
+.slam.sm{font-size:46px} .k{color:#F5C518} .l1,.l2{display:inline-block}
+.uline{position:absolute;left:72px;width:360px;height:10px;background:#F5C518;border-radius:5px}
+.qcard{position:absolute;left:60px;right:60px;background:rgba(21,23,28,.72);border-radius:24px;padding:26px;color:#fff;font-size:36px;font-weight:700;line-height:1.35;border:3px solid #333a47}
+.qcard.hi{font-size:52px;border-color:#F5C518;text-align:center} .strike{position:absolute;left:24px;right:24px;top:50%;height:6px;background:#F5C518}
+.tl{position:absolute;left:60px;right:60px;top:470px;display:flex;align-items:center}
+.node{width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#fff;background:rgba(21,23,28,.72);border:6px solid #3d4556;z-index:2}
+.node.now{border-color:#F5C518} .node.end{color:#15171c;background:#F5C518;border-color:#F5C518}
+.line{flex:1;height:8px;background:#F5C518;margin:0 -10px}
+.dot{position:absolute;left:200px;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 30px #F5C518;z-index:3}
+.tag{position:absolute;left:60px;right:60px;top:660px;text-align:center;font-size:38px;font-weight:800;color:#F5C518;text-shadow:0 3px 14px rgba(0,0,0,.8)}
+.ar{position:absolute;left:40px;right:40px;top:380px;text-align:center;direction:rtl;font-family:Amiri,serif;font-weight:700;font-size:62px;line-height:1.6;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85);background:rgba(21,23,28,.72);border-radius:20px;padding:10px}
+.aw{display:inline-block} .aline{position:absolute;left:100px;right:100px;top:555px;height:6px;background:#F5C518}
+.ref{position:absolute;left:60px;right:60px;top:575px;text-align:center;font-size:30px;font-weight:800;color:#F5C518;text-shadow:0 2px 10px #000}
+.jp{position:absolute;left:60px;right:60px;top:625px;text-align:center;font-size:38px;font-weight:800;line-height:1.35;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.9);background:rgba(21,23,28,.72);border-radius:16px;padding:10px}
+.circ{position:absolute;border-radius:50%;display:flex;justify-content:center;font-weight:800}
+.circ.big{left:240px;top:400px;width:600px;height:330px;border:6px solid #F5C518;background:rgba(21,23,28,.6);color:#fff;font-size:56px;padding-top:30px}
+.circ.small{left:450px;top:520px;width:180px;height:180px;background:#F5C518;color:#15171c;font-size:44px;align-items:center;z-index:2}
+.ripple{position:absolute;left:450px;top:520px;width:180px;height:180px;border-radius:50%;border:5px solid #F5C518}
+.pair{position:absolute;left:40px;right:40px;top:470px;display:flex;align-items:center;justify-content:space-between}
+.chip{width:410px;padding:30px 10px;text-align:center;border-radius:24px;font-weight:800;font-size:42px;line-height:1.2}
+.chip.off{background:rgba(21,23,28,.75);color:#9aa3b2;border:3px solid #3d4556} .chip.on{background:#F5C518;color:#15171c}
+.arrow2{color:#F5C518;font-size:56px;font-weight:800;text-shadow:0 2px 10px #000}
+.moon{position:absolute;left:490px;top:370px;width:80px;height:80px;border-radius:50%;box-shadow:inset -20px 5px 0 0 #F5C518}
+.sat{position:absolute;background:rgba(21,23,28,.72);border:3px solid #F5C518;color:#fff;font-weight:800;font-size:38px;padding:10px 24px;border-radius:999px}
+.check{position:absolute;right:70px;top:620px;width:96px;height:96px;border-radius:50%;background:#F5C518;color:#15171c;font-size:60px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.same{position:absolute;left:0;right:0;top:380px;text-align:center;font-size:42px;font-weight:800;color:#F5C518;text-shadow:0 2px 10px #000}
+.two{position:absolute;left:40px;right:40px;top:440px;display:flex;gap:24px}
+.tc{flex:1;height:190px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-size:46px;font-weight:800}
+.tc.off{background:rgba(21,23,28,.75);color:#9aa3b2;border:3px solid #3d4556} .tc.on{background:#F5C518;color:#15171c}
+.bar{width:320px;height:24px;border-radius:12px;background:rgba(0,0,0,.25);overflow:hidden} .bar i{display:block;height:100%;background:#fff;width:50%;border-radius:12px}
+.sub{position:absolute;left:50px;right:50px;top:1560px;display:flex;justify-content:center}
+.sub{text-align:center;font-size:42px;font-weight:800;line-height:1.3;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="113.86" data-width="1080" data-height="1920">
+<img id="bg0" class="clip bgimg" src="bg/01_golden_sunrise_path_to_the_ancient_city.png" data-start="0.00" data-duration="2.16" data-track-index="1">
+<img id="bg1" class="clip bgimg" src="bg/10_wealth_and_faith_in_contrast.png" data-start="1.96" data-duration="9.37" data-track-index="1">
+<img id="bg2" class="clip bgimg" src="bg/02_golden_gate_to_the_radiant_city.png" data-start="11.13" data-duration="7.62" data-track-index="1">
+<img id="bg3" class="clip bgimg" src="bg/03_sacred_dawn_over_misty_mountains.png" data-start="18.55" data-duration="16.67" data-track-index="1">
+<img id="bg4" class="clip bgimg" src="bg/04_sunlit_muslim_home_sanctuary.png" data-start="35.02" data-duration="13.60" data-track-index="1">
+<img id="bg5" class="clip bgimg" src="bg/05_moonlit_islamic_bedroom_retreat.png" data-start="48.42" data-duration="8.25" data-track-index="1">
+<img id="bg6" class="clip bgimg" src="bg/06_pre_dawn_prayer_nook_with_lantern_glow.png" data-start="56.47" data-duration="6.25" data-track-index="1">
+<img id="bg7" class="clip bgimg" src="bg/07_golden_dawn_prayer_room.png" data-start="62.52" data-duration="12.32" data-track-index="1">
+<img id="bg8" class="clip bgimg" src="bg/08_cozy_golden_dinner_table.png" data-start="74.64" data-duration="4.93" data-track-index="1">
+<img id="bg9" class="clip bgimg" src="bg/09_sunlit_nourishing_meal_and_prayer_setting.png" data-start="79.37" data-duration="8.75" data-track-index="1">
+<img id="bg10" class="clip bgimg" src="bg/10_wealth_and_faith_in_contrast.png" data-start="87.92" data-duration="12.85" data-track-index="1">
+<img id="bg11" class="clip bgimg" src="bg/01_golden_sunrise_path_to_the_ancient_city.png" data-start="100.57" data-duration="13.29" data-track-index="1">
+<video id="subj" class="clip" src="subject_v4b.webm" playsinline data-start="0" data-duration="113.86" data-track-index="2" data-has-audio="false"></video>
+<div class="clip shade" data-start="0" data-duration="113.86" data-track-index="3"></div>
+<video id="aud" class="clip" src="edit_v3.mp4" playsinline data-start="0" data-duration="113.86" data-track-index="9" data-has-audio="true" style="position:absolute;left:0;top:0;width:2px;height:2px;opacity:0"></video>
+<div id="s1" class="clip scene" data-start="0.0" data-duration="2.16" data-track-index="3"><div class="fg"><div class="chipn" id="s1n">01</div><div class="hero" id="s1h"><div class="slam" id="s1a" style="top:330px"><span class="l1">私たちは何のために</span><br><span class="l2">生きるのか？</span></div><div class="uline" id="s1u" style="top:560px"></div></div></div></div>
+<div id="s2" class="clip scene" data-start="2.16" data-duration="9.17" data-track-index="3"><div class="fg"><div class="chipn" id="s2n">02</div><div class="ttl" id="s2t">反論と答え</div><div class="hero" id="s2h"><div class="qcard dim" id="s2a" style="top:420px">「どうせいつか死ぬのだから、生きているうちに、やりたいことをやろう。」<div class="strike" id="s2s"></div></div><div class="qcard hi" id="s2b" style="top:620px"><span class="k">死は終わりではない</span></div></div></div></div>
+<div id="s3" class="clip scene" data-start="11.33" data-duration="7.42" data-track-index="3"><div class="fg"><div class="chipn" id="s3n">03</div><div class="ttl" id="s3t">死は終わりではない</div><div class="hero" id="s3h"><div class="tl"><div class="node now" id="s3now">今</div><div class="line" id="s3l"></div><div class="dot" id="s3d"></div><div class="node end" id="s3e">来世</div></div><div class="tag" id="s3t">来世のために、今何をすべきか</div></div></div></div>
+<div id="s4" class="clip scene" data-start="18.75" data-duration="16.47" data-track-index="3"><div class="fg"><div class="chipn" id="s4n">04</div><div class="ttl" id="s4t">クルアーン</div><div class="hero" id="s4h"><div class="ar" id="s4a"><span class="aw">وَمَا</span> <span class="aw">خَلَقْتُ</span> <span class="aw">الْجِنَّ</span> <span class="aw">وَالْإِنسَ</span> <span class="aw">إِلَّا</span> <span class="aw">لِيَعْبُدُونِ</span> </div><div class="aline" id="s4u"></div><div class="ref" id="s4r">Surah Az-Zariyat 51:56</div><div class="jp" id="s4j">われは、ジンと人間を、われを崇拝させるために創造した。</div></div></div></div>
+<div id="s5" class="clip scene" data-start="35.22" data-duration="13.4" data-track-index="3"><div class="fg"><div class="chipn" id="s5n">05</div><div class="ttl" id="s5t">イバーダ</div><div class="hero" id="s5h"><div class="circ big" id="s5b"><span>日常生活</span></div><div class="ripple" id="s5r"></div><div class="circ small" id="s5s"><span>礼拝</span></div></div></div></div>
+<div id="s6" class="clip scene" data-start="48.62" data-duration="26.22" data-track-index="3"><div class="fg"><div class="chipn" id="s6n">06</div><div class="ttl" id="s6t">寝る</div><div class="hero" id="s6h"><div class="moon" id="s6m"></div><div class="pair"><div class="chip off" id="s6a">普通の睡眠</div><div class="arrow2" id="s6w">→</div><div class="chip on" id="s6b">意図のある睡眠</div></div><div class="check" id="s6k">✓</div></div></div></div>
+<div id="s7" class="clip scene" data-start="74.84" data-duration="13.28" data-track-index="3"><div class="fg"><div class="chipn" id="s7n">07</div><div class="ttl" id="s7t">食べる</div><div class="hero" id="s7h"><div class="pair"><div class="chip off" id="s7a">普通の食事</div><div class="arrow2" id="s7w">→</div><div class="chip on" id="s7b">意図のある食事</div></div><div class="sat" id="s7x" style="left:150px;top:600px">礼拝</div><div class="sat" id="s7y" style="left:780px;top:600px">健康</div><div class="check" id="s7k">✓</div></div></div></div>
+<div id="s8" class="clip scene" data-start="88.12" data-duration="12.65" data-track-index="3"><div class="fg"><div class="chipn" id="s8n">08</div><div class="ttl" id="s8t">同じ行動、違う意図</div><div class="hero" id="s8h"><div class="same" id="s8h">同じ行動</div><div class="two"><div class="tc off" id="s8a"><div>意図なし</div><div class="bar"><i id="s8x"></i></div></div><div class="tc on" id="s8b"><div>意図あり</div><div class="bar"><i id="s8y"></i></div></div></div></div></div></div>
+<div id="s9" class="clip scene" data-start="100.77" data-duration="13.09" data-track-index="3"><div class="fg"><div class="chipn" id="s9n">09</div><div class="hero" id="s9h"><div class="slam sm" id="s9a" style="top:330px"><span class="l1">私たちは今、自分の欲望のために生きているのでしょうか。</span><br><span class="k l2">それとも、永遠の来世のために？</span></div><div class="uline" id="s9u" style="top:560px"></div></div></div></div>
+<div id="sb0" class="clip" data-start="5.80" data-duration="2.26" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">よく耳にする言葉です。</div></div>
+<div id="sb1" class="clip" data-start="8.08" data-duration="3.23" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">しかし、イスラムでは、死は人生の終わりではありません。</div></div>
+<div id="sb2" class="clip" data-start="11.33" data-duration="2.59" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">死んだ後には、来世があります。</div></div>
+<div id="sb3" class="clip" data-start="13.94" data-duration="4.79" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">だからこそ、来世のために、今何をすべきかを考えることが大切です。</div></div>
+<div id="sb4" class="clip" data-start="18.75" data-duration="2.52" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">アッラーはクルアーンの中で、こう述べています。</div></div>
+<div id="sb5" class="clip" data-start="35.22" data-duration="5.26" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">しかし、イバーダ、つまりアッラーへの崇拝は、礼拝だけではありません。</div></div>
+<div id="sb6" class="clip" data-start="40.50" data-duration="3.24" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">私たちの日常生活も、正しい意図によって、</div></div>
+<div id="sb7" class="clip" data-start="43.76" data-duration="2.81" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">イバーダに変えることができます。</div></div>
+<div id="sb8" class="clip" data-start="48.62" data-duration="2.57" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">例えば、寝ることです。</div></div>
+<div id="sb9" class="clip" data-start="51.21" data-duration="2.10" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">私たちは毎日寝ています。</div></div>
+<div id="sb10" class="clip" data-start="53.33" data-duration="3.32" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">しかし、寝る前に、こう考えてみてください。</div></div>
+<div id="sb11" class="clip" data-start="56.67" data-duration="0.30" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">「明日の朝早く起きて、</div></div>
+<div id="sb12" class="clip" data-start="56.81" data-duration="4.77" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">タハッジュドの礼拝をするために、今から寝よう。」</div></div>
+<div id="sb13" class="clip" data-start="62.51" data-duration="4.67" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">このような意図を持つことで、寝ること自体もイバーダになり得るのです。</div></div>
+<div id="sb14" class="clip" data-start="67.20" data-duration="0.86" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">たとえ起きられなかったとしても、</div></div>
+<div id="sb15" class="clip" data-start="68.08" data-duration="6.74" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">その誠実な意図に対するアッラーからの報奨を期待することができます。</div></div>
+<div id="sb16" class="clip" data-start="74.98" data-duration="1.11" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">食べることも同じです。</div></div>
+<div id="sb17" class="clip" data-start="76.21" data-duration="3.60" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">ただお腹が空いたから食べるのではなく、</div></div>
+<div id="sb18" class="clip" data-start="79.82" data-duration="3.53" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">礼拝をするために、体を健康に保つために食べる。</div></div>
+<div id="sb19" class="clip" data-start="83.54" data-duration="4.56" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">そういう意図を持つことで、毎日の食事もイバーダになり得ます。</div></div>
+<div id="sb20" class="clip" data-start="88.12" data-duration="4.33" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">食べるために生きるのではなく、アッラーを崇拝するために食べる。</div></div>
+<div id="sb21" class="clip" data-start="92.47" data-duration="4.01" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">寝るために生きるのではなく、アッラーを崇拝するために寝る。</div></div>
+<div id="sb22" class="clip" data-start="96.50" data-duration="4.26" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">行動は同じでも、目的が変われば、その価値も変わります。</div></div>
+<div id="sb23" class="clip" data-start="109.29" data-duration="4.49" data-track-index="6" style="position:absolute;inset:0;z-index:8"><div class="sub">もう一度、自分の生きる目的について考えてみましょう。</div></div>
+</div>
+<script>window.__timelines=window.__timelines||{};const tl=gsap.timeline({paused:true});
+tl.fromTo("#bg0",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},0.00);
+tl.fromTo("#bg0",{scale:1.0},{scale:1.09,duration:2.16,ease:"none"},0.00);
+tl.fromTo("#bg1",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},1.96);
+tl.fromTo("#bg1",{scale:1.0},{scale:1.09,duration:9.37,ease:"none"},1.96);
+tl.fromTo("#bg2",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},11.13);
+tl.fromTo("#bg2",{scale:1.0},{scale:1.09,duration:7.62,ease:"none"},11.13);
+tl.fromTo("#bg3",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},18.55);
+tl.fromTo("#bg3",{scale:1.0},{scale:1.09,duration:16.67,ease:"none"},18.55);
+tl.fromTo("#bg4",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},35.02);
+tl.fromTo("#bg4",{scale:1.0},{scale:1.09,duration:13.60,ease:"none"},35.02);
+tl.fromTo("#bg5",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},48.42);
+tl.fromTo("#bg5",{scale:1.0},{scale:1.09,duration:8.25,ease:"none"},48.42);
+tl.fromTo("#bg6",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},56.47);
+tl.fromTo("#bg6",{scale:1.0},{scale:1.09,duration:6.25,ease:"none"},56.47);
+tl.fromTo("#bg7",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},62.52);
+tl.fromTo("#bg7",{scale:1.0},{scale:1.09,duration:12.32,ease:"none"},62.52);
+tl.fromTo("#bg8",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},74.64);
+tl.fromTo("#bg8",{scale:1.0},{scale:1.09,duration:4.93,ease:"none"},74.64);
+tl.fromTo("#bg9",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},79.37);
+tl.fromTo("#bg9",{scale:1.0},{scale:1.09,duration:8.75,ease:"none"},79.37);
+tl.fromTo("#bg10",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},87.92);
+tl.fromTo("#bg10",{scale:1.0},{scale:1.09,duration:12.85,ease:"none"},87.92);
+tl.fromTo("#bg11",{opacity:0,scale:1.0},{opacity:1,scale:1.0,duration:.2,ease:"none"},100.57);
+tl.fromTo("#bg11",{scale:1.0},{scale:1.09,duration:13.29,ease:"none"},100.57);
+tl.from("#s1n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},0.05);
+tl.from("#s2n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},2.21);
+tl.from("#s2t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},2.28);
+tl.from("#s3n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},11.38);
+tl.from("#s3t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},11.45);
+tl.from("#s4n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},18.80);
+tl.from("#s4t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},18.87);
+tl.from("#s5n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},35.27);
+tl.from("#s5t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},35.34);
+tl.from("#s6n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},48.67);
+tl.from("#s6t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},48.74);
+tl.from("#s7n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},74.89);
+tl.from("#s7t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},74.96);
+tl.from("#s8n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},88.17);
+tl.from("#s8t",{x:-60,opacity:0,duration:.35,ease:"power3.out"},88.24);
+tl.from("#s9n",{scale:0,rotation:-20,duration:.3,ease:"back.out(2)"},100.82);
+tl.from("#s1a .l1",{x:-80,opacity:0,duration:.35,ease:"power3.out"},.05);tl.from("#s1a .l2",{x:-80,opacity:0,duration:.35,ease:"power3.out"},.3);tl.from("#s1u",{scaleX:0,transformOrigin:"left",duration:.4},.6);
+tl.from("#s2a",{x:-120,opacity:0,duration:.35,ease:"power3.out"},2.2600000000000002);tl.from("#s2s",{scaleX:0,transformOrigin:"left",duration:.4},8.08);tl.to("#s2a",{opacity:.45,duration:.3},8.38);tl.from("#s2b",{scale:.7,opacity:0,duration:.35,ease:"back.out(2)"},8.98);
+tl.from("#s3now",{scale:0,duration:.35,ease:"back.out(2)"},11.43);tl.from("#s3l",{scaleX:0,transformOrigin:"left",duration:1.0,ease:"power2.inOut"},11.93);tl.from("#s3d",{opacity:0,duration:.1},11.93);tl.to("#s3d",{x:420,duration:1.0,ease:"power2.inOut"},11.93);tl.to("#s3d",{opacity:0,duration:.2},12.93);tl.from("#s3e",{scale:0,duration:.4,ease:"back.out(2.5)"},12.83);tl.from("#s3t",{y:30,opacity:0,duration:.35},13.94);
+tl.from("#s4a .aw",{y:40,opacity:0,duration:.3,stagger:1.069,ease:"power3.out"},21.29);tl.from("#s4u",{scaleX:0,transformOrigin:"right",duration:.5},29.84);tl.from("#s4r",{y:20,opacity:0,duration:.35},30.4);tl.from("#s4j",{y:30,opacity:0,duration:.45},30.7);
+tl.from("#s5s",{scale:0,duration:.35,ease:"back.out(2.5)"},35.42);tl.fromTo("#s5r",{scale:.4,opacity:.8},{scale:3.0,opacity:0,duration:1.1,repeat:2},35.82);tl.from("#s5b",{scale:.2,opacity:0,duration:.8,ease:"power3.out"},40.5);tl.from("#s5b span",{opacity:0,duration:.35},41.2);
+tl.from("#s6m",{y:60,opacity:0,rotation:-40,duration:.6,ease:"power3.out"},48.82);tl.from("#s6a",{x:-80,opacity:0,duration:.35},51.21);tl.from("#s6w",{scale:0,duration:.3},56.27);tl.from("#s6b",{x:80,opacity:0,duration:.35},56.67);tl.from("#s6k",{scale:0,rotation:-40,duration:.35,ease:"back.out(3)"},62.72);
+tl.from("#s7a",{x:-80,opacity:0,duration:.35},76.21);tl.from("#s7w",{scale:0,duration:.3},79.16999999999999);tl.from("#s7b",{x:80,opacity:0,duration:.35},79.57);tl.from("#s7x",{scale:0,duration:.35,ease:"back.out(2.5)"},79.66999999999999);tl.from("#s7y",{scale:0,duration:.35,ease:"back.out(2.5)"},80.84);tl.from("#s7k",{scale:0,rotation:-40,duration:.35,ease:"back.out(3)"},83.54);
+tl.from("#s8h",{scale:.6,opacity:0,duration:.35},88.22);tl.from("#s8a",{x:-100,opacity:0,duration:.4},88.42);tl.from("#s8b",{x:100,opacity:0,duration:.4},88.62);tl.fromTo("#s8x",{width:"0%"},{width:"22%",duration:.7},96.5);tl.fromTo("#s8y",{width:"0%"},{width:"92%",duration:1.0},96.7);
+tl.from("#s9a .l1",{x:-80,opacity:0,duration:.35,ease:"power3.out"},100.81);tl.from("#s9a .l2",{x:-80,opacity:0,duration:.4,ease:"power3.out"},105.4);tl.from("#s9u",{scaleX:0,transformOrigin:"left",duration:.5},109.29);
+tl.set("#subj",{scale:1},0);
+tl.set("#subj",{scale:1.060},0.07);
+tl.to("#subj",{scale:0.763,duration:0.35,ease:"power2.inOut"},2.16);
+tl.to("#subj",{scale:1.060,duration:0.35,ease:"power2.inOut"},10.28);
+tl.to("#subj",{scale:0.763,duration:0.35,ease:"power2.inOut"},11.33);
+tl.to("#subj",{scale:1.060,duration:0.35,ease:"power2.inOut"},14.94);
+tl.set("#subj",{scale:1.000},16.05);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},21.29);
+tl.to("#subj",{scale:1.000,duration:0.35,ease:"power2.inOut"},35.22);
+tl.set("#subj",{scale:1.060},35.22);
+tl.to("#subj",{scale:0.763,duration:0.35,ease:"power2.inOut"},35.22);
+tl.to("#subj",{scale:1.060,duration:0.35,ease:"power2.inOut"},43.10);
+tl.set("#subj",{scale:1.000},48.62);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},51.21);
+tl.to("#subj",{scale:1.000,duration:0.35,ease:"power2.inOut"},53.81);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},56.37);
+tl.set("#subj",{scale:0.763},56.67);
+tl.to("#subj",{scale:1.060,duration:0.35,ease:"power2.inOut"},59.17);
+tl.to("#subj",{scale:0.763,duration:0.35,ease:"power2.inOut"},62.72);
+tl.to("#subj",{scale:1.060,duration:0.35,ease:"power2.inOut"},64.92);
+tl.set("#subj",{scale:1.000},67.20);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},76.21);
+tl.to("#subj",{scale:1.000,duration:0.35,ease:"power2.inOut"},77.81);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},79.30);
+tl.to("#subj",{scale:1.000,duration:0.35,ease:"power2.inOut"},82.50);
+tl.set("#subj",{scale:1.060},83.37);
+tl.to("#subj",{scale:0.763,duration:0.35,ease:"power2.inOut"},83.37);
+tl.to("#subj",{scale:1.060,duration:0.35,ease:"power2.inOut"},85.37);
+tl.set("#subj",{scale:1.000},88.12);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},88.12);
+tl.to("#subj",{scale:1.000,duration:0.35,ease:"power2.inOut"},90.72);
+tl.to("#subj",{scale:0.720,duration:0.35,ease:"power2.inOut"},96.50);
+tl.to("#subj",{scale:1.000,duration:0.35,ease:"power2.inOut"},98.70);
+tl.set("#subj",{scale:1.060},105.40);
+tl.set("#subj",{scale:1.000},109.29);
+tl.set("#subj",{scale:1.060},113.65);
+tl.to("#s2h",{scale:1.08,duration:0.35,ease:"power2.inOut"},2.16);tl.to("#s2h",{scale:1,duration:0.35,ease:"power2.inOut"},10.28);
+tl.to("#s3h",{scale:1.08,duration:0.35,ease:"power2.inOut"},11.33);tl.to("#s3h",{scale:1,duration:0.35,ease:"power2.inOut"},14.94);
+tl.to("#s4h",{scale:1.08,duration:0.35,ease:"power2.inOut"},21.29);tl.to("#s4h",{scale:1,duration:0.35,ease:"power2.inOut"},35.22);
+tl.to("#s5h",{scale:1.08,duration:0.35,ease:"power2.inOut"},35.22);tl.to("#s5h",{scale:1,duration:0.35,ease:"power2.inOut"},43.10);
+tl.to("#s6h",{scale:1.08,duration:0.35,ease:"power2.inOut"},51.21);tl.to("#s6h",{scale:1,duration:0.35,ease:"power2.inOut"},53.81);
+tl.to("#s6h",{scale:1.08,duration:0.35,ease:"power2.inOut"},56.37);tl.to("#s6h",{scale:1,duration:0.35,ease:"power2.inOut"},59.17);
+tl.to("#s6h",{scale:1.08,duration:0.35,ease:"power2.inOut"},62.72);tl.to("#s6h",{scale:1,duration:0.35,ease:"power2.inOut"},64.92);
+tl.to("#s7h",{scale:1.08,duration:0.35,ease:"power2.inOut"},76.21);tl.to("#s7h",{scale:1,duration:0.35,ease:"power2.inOut"},77.81);
+tl.to("#s7h",{scale:1.08,duration:0.35,ease:"power2.inOut"},79.30);tl.to("#s7h",{scale:1,duration:0.35,ease:"power2.inOut"},82.50);
+tl.to("#s7h",{scale:1.08,duration:0.35,ease:"power2.inOut"},83.37);tl.to("#s7h",{scale:1,duration:0.35,ease:"power2.inOut"},85.37);
+tl.to("#s8h",{scale:1.08,duration:0.35,ease:"power2.inOut"},88.12);tl.to("#s8h",{scale:1,duration:0.35,ease:"power2.inOut"},90.72);
+tl.to("#s8h",{scale:1.08,duration:0.35,ease:"power2.inOut"},96.50);tl.to("#s8h",{scale:1,duration:0.35,ease:"power2.inOut"},98.70);
+window.__timelines["main"]=tl;</script></body></html>
